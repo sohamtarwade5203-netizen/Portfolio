@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root,
+html.dark {
+  color-scheme: dark;
+  --bg-primary: #050908;
+  --bg-nav: rgba(5, 9, 8, 0.82);
+  --bg-card: rgba(10, 17, 15, 0.78);
+  --bg-card-hover: rgba(14, 24, 20, 0.94);
+  --bg-badge: rgba(52, 211, 153, 0.06);
+  --bg-input: rgba(7, 12, 10, 0.88);
+  --text-primary: #F8FAFC;
+  --text-secondary: #9CA3AF;
+  --text-muted: #6B7280;
+  --accent: #34D399;
+  --accent-soft: #6EE7B7;
+  --accent-strong: #10B981;
+  --accent-contrast: #03110B;
+  --border-subtle: rgba(255, 255, 255, 0.07);
+  --border-card: rgba(255, 255, 255, 0.1);
+  --border-badge: rgba(52, 211, 153, 0.18);
+  --glow-blue: rgba(52, 211, 153, 0.14);
+  --glow-blue-strong: rgba(52, 211, 153, 0.28);
+  --glow-warm: rgba(16, 185, 129, 0.16);
+  --card-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 14px 36px -18px rgba(0, 0, 0, 0.78);
+  --card-shadow-hover: inset 0 1px 0 rgba(110, 231, 183, 0.14), 0 20px 44px -18px rgba(52, 211, 153, 0.2);
+  --btn-primary-shadow: 0 6px 24px -6px rgba(52, 211, 153, 0.45);
+  --monogram-ring-bg: rgba(9, 15, 13, 0.92);
+  --monogram-center-shadow: 0 0 54px rgba(52, 211, 153, 0.18);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg-primary);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 15% 0%, var(--glow-blue), transparent 65%),
+    radial-gradient(ellipse 60% 40% at 85% 100%, var(--glow-blue), transparent 65%);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.surface-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-card);
+  box-shadow: var(--card-shadow);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition:
+    background-color 0.28s ease,
+    border-color 0.28s ease,
+    box-shadow 0.28s ease,
+    transform 0.28s ease;
+}
+
+.surface-card:hover {
+  background-color: var(--bg-card-hover);
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--border-card));
+  box-shadow: var(--card-shadow-hover);
+  transform: translateY(-2px);
+}
+
+.badge-pill {
+  border: 1px solid var(--border-badge);
+  background-color: var(--bg-badge);
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.badge-pill:hover {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--border-badge));
+  background-color: rgba(52, 211, 153, 0.12);
+  transform: translateY(-1px);
+}
+
+::selection {
+  background-color: rgba(52, 211, 153, 0.28);
+  color: var(--text-primary);
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-card);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
